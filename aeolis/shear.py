@@ -876,11 +876,12 @@ class WindShear:
         # First compute angle with horizontal
         dx = x[0,1] - x[0,0]
         dy = y[0,1] - y[0,0]
-
-        angle = np.rad2deg(np.arctan(dy/dx))
+        if dx==0 and dy==0:
+            raise ValueError('Coincident grid coordinates in shear interpolation.')
+        angle = np.rad2deg(np.arctan2(dy,dx))
         
-        if dx <= 0 and dy<=0:
-            angle += 180.
+        # if dx <= 0 and dy<=0:
+        #     angle += 180.
             
         # Rotate grids to allign with horizontal
         x, y = self.rotate(x, y, angle, origin=(self.x0, self.y0))
